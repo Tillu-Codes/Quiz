@@ -1,0 +1,21 @@
+import { createDb, seedHost, hostRpc, teamRpc, seedQuestion } from './db.mjs';
+
+const db = await createDb();
+await seedHost(db);
+const q = await seedQuestion(db);
+console.log('question', q.id, q.position);
+const lobby = await hostRpc(db, 'create_lobby');
+console.log('lobby', lobby);
+const join = await teamRpc(db, 'join_lobby', { p_code: lobby.code, p_team_name: 'Team One', p_device_id: 'device-0001' });
+console.log('join', { ...join, token: join.token.slice(0, 8) + '...' });
+await hostRpc(db, 'start_quiz', { p_lobby_id: lobby.id });
+const state = await teamRpc(db, 'get_team_state', { p_team_id: join.team_id, p_token: join.token });
+console.log('state', JSON.stringify(state));
+const submitted = await teamRpc(db, 'submit_answer', { p_team_id: join.team_id, p_token: join.token, p_question_index: 0, p_selected_index: 1 });
+console.log('submitted', submitted);
+const state2 = await teamRpc(db, 'get_team_state', { p_team_id: join.team_id, p_token: join.token });
+console.log('state2', JSON.stringify(state2));
+const hostState = await hostRpc(db, 'get_host_state');
+console.log('hostState', JSON.stringify(hostState));
+console.log('realtime messages', (await db.query('select topic, event, payload, private from realtime.messages')).rows);
+await db.close();
