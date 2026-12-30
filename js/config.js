@@ -14,7 +14,7 @@
  * EVENT_NAME is the title shown in the header and browser tab.
  */
 window.QUIZ_CONFIG = {
-  SUPABASE_URL: 'https://cunttauuyluylfqsvtwyh.supabase.co',
+  SUPABASE_URL: 'https://cunttauuyluyfqsvtwyh.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_nFyRdLXRkLpdAtsxE9E2mA_gehzDrJR',
   EVENT_NAME: 'Quiz'
 };
